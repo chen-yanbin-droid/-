@@ -133,5 +133,33 @@
 //}
 
 
+//		【双端队列】——最值问题
+//#include<iostream>
+//#include<deque>
+//#include<vector>
+//#include<algorithm>
+//using namespace std;
+//
+//int main() {
+//	ios::sync_with_stdio(false);
+//	cin.tie(nullptr);
+//	
+//	int n, m;
+//	cin >> n >> m;
+//
+//	vector<int> a(n);
+//	for (auto& k : a) cin >> k;//a中输入要进行检查的全部数值
+//
+//	deque<int> q;
+//	for (int i = 0; i < n; i++) {
+//		while (!q.empty() && a[q.back()] >= a[i]) q.pop_back();//确保a中元素始终保持单调递增
+//		q.push_back(i);
+//
+//		//逐步一次取出放入的已经检查过的元素
+//		while (!q.empty() && q.front() <= i - m) q.pop_front();
+//		//第一次检查完毕，开始按要求输出最小值
+//		if (i >= m - 1) cout << a[q.front()] << '\n';
+//	}
+//	return 0;
+//}
 
-//电脑第8题，手机21
