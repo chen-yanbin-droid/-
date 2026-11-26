@@ -163,3 +163,53 @@
 //	return 0;
 //}
 
+//    【】//最小函数值——多路归并与堆
+//#include<iostream>
+//#include<queue>
+//#include<algorithm>
+//using namespace std;
+//
+//using ll = long long;
+//
+//struct Node {
+//	ll val;
+//	int a, b, c;
+//	int x;
+//
+//	bool operator<(const Node& other) const {
+//		return val > other.val;
+//	}//将priority_queue转换为小堆根
+//};
+//int main() {
+//	ios::sync_with_stdio(false);
+//	cin.tie(nullptr);
+//
+//	int n, m;
+//	cin >> n >> m;
+//
+//	priority_queue<Node> pq;
+//	for (int i = 0; i < n; i++) {
+//		int a, b, c;
+//		cin >> a >> b >> c;
+//
+//		int x = 1;
+//		ll val = 1ll * a * x * x + 1ll * b * x + c;
+//		pq.push({ val, a, b, c, x });
+//	}//给每一行输入的a, b, c给出第一个数值
+//
+//	for (int j = 0; j < m; j++) {
+//		Node cur = pq.top();
+//		pq.pop();
+//
+//		if (j > 0) cout << ' ';
+//		cout << cur.val;
+//
+//		//把同一个a,b,c对应的x + 1的函数值进行输入
+//		int nx = cur.x + 1;
+//		ll nv = 1ll * cur.a * nx * nx + 1ll * cur.b * nx + cur.c;
+//
+//		pq.push({ nv, cur.a, cur.b, cur.c, nx });
+//	}
+//	cout << '\n';
+//	return 0;
+//}
