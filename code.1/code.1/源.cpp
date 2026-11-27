@@ -163,7 +163,7 @@
 //	return 0;
 //}
 
-//    【】//最小函数值——多路归并与堆
+//    【优先队列】//最小函数值——多路归并与堆
 //#include<iostream>
 //#include<queue>
 //#include<algorithm>
@@ -213,3 +213,32 @@
 //	cout << '\n';
 //	return 0;
 //}
+
+
+//            【】杨辉三角
+//#include<iostream>
+//#include<iomanip>
+//using namespace std;
+//
+//int main() {
+//	ios::sync_with_stdio(false);
+//	cin.tie(nullptr);
+//
+//	int arr[6][6] = { 0 };
+//	for (int i = 0; i < 6; i++) {
+//		for (int j = 0; j <= i; j++) {
+//			arr[i][0] = arr[i][i] = 1;
+//			if (i > 0 && j > 0)
+//				arr[i][j] = arr[i - 1][j - 1] + arr[i - 1][j];
+//		}
+//	}
+//
+//	for (int i = 0; i < 6; i++) {
+//		for (int l = 0; l < 2 * (6 - i - 1); l++) cout << ' ';
+//		for (int j = 0; j <= i; j++) {
+//			cout << setw(4) << arr[i][j];
+//		}
+//		cout << '\n';
+//	}
+//}
+
