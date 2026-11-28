@@ -242,3 +242,50 @@
 //	}
 //}
 
+//查找s中的word的个数和第一个word的2首字母在s中的下标
+#include<iostream>
+#include<string>
+#include<limits>
+#include<cctype>//使用tolower
+using namespace std;
+
+int pan(string l, string word) {
+	if (l.length() != word.length()) return 0;
+	for (int i = 0; i < (int)l.length(); i++) {
+		if (tolower((unsigned char)l[i]) != tolower((unsigned char)word[i]))
+			return 0;
+	}
+	return 1;
+}
+
+int main() {
+	ios::sync_with_stdio(false);
+	cin.tie(nullptr);
+
+	string word;
+	cin >> word;
+	cin.ignore(numeric_limits<streamsize>::max(), '\n');//吃掉多余的无用或干扰字符串
+
+	string s;
+	getline(cin, s);
+
+	string l;
+	int count = 0;//记录s中有几个word
+	int first = -1;//最后输出的s中和word相等的单词的首个单词下标
+	int start = 0;// 存储每个s中空格之后的字母的下标
+
+	for (int i = 0; i <= (int)s.length(); i++) {
+		if (i == (int)s.length() || s[i] == ' ') {
+			if (pan(l, word)) {
+				count++;
+				if (first == -1) first = start;
+			}
+			l.clear();
+			start = i + 1;
+		}
+		else l += s[i];//确保l每次会存储一个完整的单词
+	}
+	if (count == 0) cout << "-1\n";
+	else cout << count << ' ' << first << '\n';
+	return 0;
+}
