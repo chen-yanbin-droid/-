@@ -117,8 +117,8 @@
 
 
 //		【】array:固定大小的数组
-//#include<iostream>
-//#include<array>
+#include<iostream>
+#include<array>
 //#include<algorithm>
 //using namespace std;
 //
@@ -139,7 +139,7 @@
 //	using std::swap;   swap(a, b);       // 【通用 swap idio】
 //	for (int y : b) cout << y << '\n';
 //
-//	//	【swap交换的两个数组的元素不能够有一个元素是相同的】
+//	//	【swap交换的两个数组的元素不能够有【区间重叠】,元素是否相同不会有任何影响】
 //	//std::swap_ranges(first1, last1, first2) 要求第二段至少有和第一段同样多的元素
 //	array<int, 4> c{ 7, 8, 9, 10 };
 //	swap_ranges(c.begin(), c.end(), b.begin());//b的【一段和c等长度】的元素和c进行元素交换
