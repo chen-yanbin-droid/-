@@ -105,3 +105,52 @@
 //	cout << '\n';
 //	return 0;
 //}
+
+
+//		【】string
+#include<iostream>
+#include<string> 
+using namespace std;
+
+int main() {
+	ios::sync_with_stdio(false);
+	cin.tie(nullptr);
+
+	//	【】构造，访问
+	/*string s = "Hello";
+	s += ", World";
+	s.push_back('!');
+	cout << s.size() << '\n';//这类数组元素的末尾没有'\0'
+	cout << s << ' ' << s.substr(7, 5) << ' ' << s.find("World"); //s中存在"World"这个连续的字符穿2时，【返回第一个"World"首个字符代表的下标】；找不到时，【返回string::npos】
+	cout << '\n';
+
+	cout << s.rfind('l') << ' ' << s.find_first_of("aeiou") << '\n';//rfind——查找字符 'l' 【最后一次出现】的位置；找不到返回 std::string::npos；		find_first_of——s 中【第一个属于 a/e/i/o/u 【之一】的字符位置】；找不到返回 std::string::npos
+	//s.find_first_not_of(" \n\t\r")//    find_first_not_of——找到【第一个字符不在给定集合里面的【位置】】##常用来跳过字符
+
+
+	s.replace(7, 5, "STL");//将原数组s中【下标为7，长度为5】的字符串替换为"STL"
+	cout << s << '\n';
+
+	s.insert(5, " there");//以下几个操作都是按照数组的【下标】进行
+	s.append("Cfg");// append——【在数组的末尾加上一段字符串】
+	//string wo = "fsfdhg";
+	//s.append(wo, 2, 3);//末尾追加wo的【下标从2~4的元素】
+	cout << s << '\n';
+
+	s.erase(5, 6);
+	cout << s << '\n';
+
+	cout << s.compare("Hello, STa") << '\n';// 与另一个字符串或子串做字典序比较	   0 相等； < 0 表示 s 较小；>0 表示 s 较大
+	cout << s.compare(0, 5, "Hello") << '\n';//取出s中的下表为0~4的元素进行比较
+
+	cout << s.starts_with("H");	//判断是否以指定前缀开头	bool	//【从头到尾逐个字符进行比较】,相等为真，返回1；不相等为假，返回0
+	s.ends_with("World");	//判断是否以指定后缀结尾	bool
+	//s.contains("World");		//判断是否包含指定字符或子串	bool【可能不适用于这个编译器】
+	
+	cout << s.front() << ' ' << s.back() << '\n';
+	*/
+	
+	
+	//		【】数值转换【】
+	
+}
