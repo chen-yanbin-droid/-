@@ -242,50 +242,81 @@
 //	}
 //}
 
-//查找s中的word的个数和第一个word的2首字母在s中的下标
-#include<iostream>
-#include<string>
-#include<limits>
-#include<cctype>//使用tolower
-using namespace std;
+//				【】查找s中的word的个数和第一个word的2首字母在s中的下标
+//#include<iostream>
+//#include<string>
+//#include<limits>
+//#include<cctype>//使用tolower
+//using namespace std;
+//
+//int pan(string l, string word) {
+//	if (l.length() != word.length()) return 0;
+//	for (int i = 0; i < (int)l.length(); i++) {
+//		if (tolower((unsigned char)l[i]) != tolower((unsigned char)word[i]))
+//			return 0;
+//	}
+//	return 1;
+//}
+//
+//int main() {
+//	ios::sync_with_stdio(false);
+//	cin.tie(nullptr);
+//
+//	string word;
+//	cin >> word;
+//	cin.ignore(numeric_limits<streamsize>::max(), '\n');//吃掉多余的无用或干扰字符串
+//
+//	string s;
+//	getline(cin, s);
+//
+//	string l;
+//	int count = 0;//记录s中有几个word
+//	int first = -1;//最后输出的s中和word相等的单词的首个单词下标
+//	int start = 0;// 存储每个s中空格之后的字母的下标
+//
+//	for (int i = 0; i <= (int)s.length(); i++) {
+//		if (i == (int)s.length() || s[i] == ' ') {
+//			if (pan(l, word)) {
+//				count++;
+//				if (first == -1) first = start;
+//			}
+//			l.clear();
+//			start = i + 1;
+//		}
+//		else l += s[i];//确保l每次会存储一个完整的单词
+//	}
+//	if (count == 0) cout << "-1\n";
+//	else cout << count << ' ' << first << '\n';
+//	return 0;
+//}
 
-int pan(string l, string word) {
-	if (l.length() != word.length()) return 0;
-	for (int i = 0; i < (int)l.length(); i++) {
-		if (tolower((unsigned char)l[i]) != tolower((unsigned char)word[i]))
-			return 0;
-	}
-	return 1;
-}
+////求满足A - B = C的数对
+//#include<iostream>
+//#include<vector>
+//#include<unordered_map> 
+//using namespace std;
+//int main() {
+//	ios::sync_with_stdio(false);
+//	cin.tie(nullptr);
+//
+//	int n, c;
+//	cin >> n >> c;
+//
+//	vector<int> s(n);
+//	for (int i = 0; i < n; i++) cin >> s[i];
+//		
+//	unordered_map<int, int> m;
+//	for (int i = 0; i < n; i++) m[s[i]]++;
+//
+//	long long ans = 0;
+//	for (auto& kv : m) {// 遍历输入的不同数字
+//		int v = kv.first;  //kv.first = 输入的当前数字，扮演B的角色，
+//		auto it = m.find(v + c); // v + c代表A，【A,B都是m.first里面的数值】
+//		if (it != m.end()) {
+//			ans += (long long)kv.second * it->second; //kv.second——v（B）的出现次数；it->second——v + c（A）的出现次数
+//		}
+//	}
+//	cout << ans << '\n';
+//	return 0;
+//}
 
-int main() {
-	ios::sync_with_stdio(false);
-	cin.tie(nullptr);
-
-	string word;
-	cin >> word;
-	cin.ignore(numeric_limits<streamsize>::max(), '\n');//吃掉多余的无用或干扰字符串
-
-	string s;
-	getline(cin, s);
-
-	string l;
-	int count = 0;//记录s中有几个word
-	int first = -1;//最后输出的s中和word相等的单词的首个单词下标
-	int start = 0;// 存储每个s中空格之后的字母的下标
-
-	for (int i = 0; i <= (int)s.length(); i++) {
-		if (i == (int)s.length() || s[i] == ' ') {
-			if (pan(l, word)) {
-				count++;
-				if (first == -1) first = start;
-			}
-			l.clear();
-			start = i + 1;
-		}
-		else l += s[i];//确保l每次会存储一个完整的单词
-	}
-	if (count == 0) cout << "-1\n";
-	else cout << count << ' ' << first << '\n';
-	return 0;
-}
