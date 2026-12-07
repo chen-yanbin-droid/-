@@ -320,3 +320,57 @@
 //	return 0;
 //}
 
+//// 木材存放仓库（1.存放；2，取出/empty）
+//#include<iostream>
+//#include<set>
+//#include<iterator>
+//using namespace std;
+//
+//int main() {
+//	ios::sync_with_stdio(false);
+//	cin.tie(nullptr);
+//
+//	int m;
+//	cin >> m;
+//
+//	set<int> s;
+//	while (m--) {
+//		int num, length;
+//		cin >> num >> length;
+//
+//		if (num == 1) {
+//			if (!s.insert(length).second) cout << "Already Exist\n";
+//		}
+//		else if (num == 2) {
+//			if (s.empty()) {
+//				cout << "Empty\n";
+//				continue;
+//			}
+//			auto  it = s.lower_bound(length);
+//			long long ans = 0;
+//			if (it != s.end() && *it == length) {
+//				ans == length;
+//			}
+//			else {
+//				bool hasSuccessor = (it != s.end());
+//				bool hasPredecessor = (it != s.begin());
+//
+//				if (hasSuccessor && hasPredecessor) {
+//					auto prevIt = prev(it);
+//					long long suc = *it - length;
+//					long long pre = length - *prevIt;
+//					ans = (pre <= suc) ? *prevIt : *it;
+//				}
+//				else if (hasSuccessor) {
+//					ans = *it;
+//				}
+//				else {
+//					ans = *prev(it);
+//				}
+//			}
+//			cout << ans << '\n';
+//			s.erase(ans);
+//		}
+//	}
+//	return 0;
+//}
