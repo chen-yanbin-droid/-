@@ -1,3 +1,4 @@
+#define _CRT_SECURE_NO_WARNINGS
 // 【】变长子数组求和
 //#include<iostream>
 //#include<vector>
@@ -136,5 +137,162 @@
 //	}
 //
 //	return 0;
+//}
+
+//#include<iostream>
+//#include<vector>
+//using namespace std;
+//
+//int main() {
+//	ios::sync_with_stdio(false);
+//	cin.tie(nullptr);
+//
+//	int t;
+//	cin >> t;
+//
+//	while (t--) {
+//		int n, d;
+//		cin >> n >> d;
+//
+//		vector<long long> a(n);
+//		long long sum = 0, maxA = 0;
+//		for (auto& q : a) {
+//			cin >> q;
+//			sum += q;
+//			maxA = max(maxA, q);
+//		}
+//
+//		auto ok = [&](long long mid) {
+//			long long cnt = 1;
+//			long long cur = 0;
+//			for (auto& x : a) {
+//				if (x + cur <= mid) {
+//					cur += x;//贪心算法;一直加到无法再加入任何数值时停止
+//				}
+//				else {
+//					if (++cnt > d) return false;
+//					cur = x;
+//				}
+//			}
+//			return true;
+//		};
+//
+//		long long l = maxA, r = sum;
+//		while (l < r) {
+//			long long mid = l + (r - l) / 2;
+//
+//			if (ok(mid)) r = mid;
+//			else l = mid + 1;
+//		}
+//		cout << l << '\n';
+//	}
+//	return 0;
+//}
+
+
+//      【】【】
+////【】高精度加法的代码实现
+//#include<iostream>
+//#include <string>
+//#include <algorithm>
+//using namespace std;
+//string s1, s2;
+//int a[101], b[101], c[101];
+//
+//void strtoint(const string& src, int des[]) {
+//	for (int i = 0; i < (int)src.size(); i++) {
+//		des[(int)src.size() - i] = src[i] - '0';
+//	}
+//}
+//
+//int main() {
+//	ios::sync_with_stdio(false);
+//	cin.tie(nullptr);
+//
+//	cin >> s1 >> s2;
+//	//倒转字符串
+//	strtoint(s1, a);
+//	strtoint(s2, b);
+//
+//	int la = (int)s1.size();
+//	int lb = (int)s2.size();
+//	int lc = max(la, lb) + 1;
+//	
+//	//取每一位数字进行分别运算和存储
+//	for (int i = 1; i <= lc; i++) {
+//		c[i] += a[i] + b[i];
+//		c[i + 1] = c[i] / 10;
+//		c[i] %= 10;
+//	}
+//
+//	// 条件一：去除前导零；    条件二：防止结果为0时没有输出
+//	while (c[lc] == 0 && lc > 1) lc--;
+//
+//	//倒叙打印反转字符
+//	for (int i = lc; i >= 1; i--) {
+//		cout << c[i];
+//	}
+//	cout << '\n';
+//	return 0;
+//}
+
+// 【】高精度减法
+//#include<iostream>
+//#include <string>
+//#include <algorithm>
+//using namespace std;
+//
+//const int MAXN = 1005;
+//string s1, s2;
+//int a[MAXN], b[MAXN], c[MAXN];
+//
+//void strtoint(const string& src, int des[]) {
+//	fill(des, des + MAXN, 0);//<algorithm> 中的通用填充函数;  fill(起始位置, 结束位置, 填充值);
+//  //fill_n(des, MAXN, 0);//与上方的填充函数等价
+// 
+//	//C语言风格<string.h>中的填充函数    memset(des, 0, sizeof(int)*MAXN);//des数组的定义和这个代码在同一定义域可以改为sizeof(arr)
+// 
+//	for (int i = 0; i < (int)src.size(); i++) {
+//		des[(int)src.size() - i] = src[i] - '0';
+//	}
+//}
+//
+//bool cmpstr(const string& s1, const string& s2) {//比较s1,s2的大小：s1>s2时返回true,否则返回false
+//	if (s1.size() != s2.size())
+//		return s1.size() > s2.size();
+//	else
+//		return s1 >= s2;
+//}
+//
+//int main() {
+//	ios::sync_with_stdio(false);
+//	cin.tie(nullptr); 
+//
+//	cin >> s1 >> s2;
+//	
+//	if (cmpstr(s1, s2) == false) {
+//		swap(s1, s2);
+//		cout << '-';
+//	}
+//	strtoint(s1, a);
+//	strtoint(s2, b);
+//
+//	int la = (int)s1.size(), lb = (int)s2.size();
+//	int lc = max(la, lb);
+//
+//	for (int i = 1; i <= lc; i++) {
+//		if (a[i] < b[i]) {
+//			a[i + 1]--;//本位不够就向前一位进位
+//			a[i] += 10;
+//		}
+//
+//		c[i] = a[i] - b[i];
+//	}
+//
+//	while (c[lc] == 0 && lc > 1) lc--;
+//	for (int i = lc; i >= 1; i--) {
+//		cout << c[i];
+//	}
+//	cout << endl;
 //}
 
