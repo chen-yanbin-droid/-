@@ -296,3 +296,51 @@
 //	cout << endl;
 //}
 
+
+//     【】通过结构体总结一个事物的各项属性并且进行排序
+//#include<iostream>
+//#include<cstdlib>
+//using namespace std;
+//
+//struct Stu {
+//	int id;
+//	int score;
+//};
+//
+//int cmp_int(const void* a, const void* b) {
+//	//const struct Stu* x = a;// 【】C语言中更加适应用这种方法实现qsort
+//	const Stu* x = static_cast<const Stu*>(a);
+//	const Stu* y = static_cast<const Stu*>(b);
+//	if (x->score != y->score) return y->score - x->score;
+//	else return x->id - y->id;
+//}
+//
+//int main() {
+//	ios::sync_with_stdio(false);
+//	cin.tie(nullptr);
+//
+//	int n, m;
+//	cin >> n >> m;
+//
+//	struct Stu s[5001];
+//
+//	for (int i = 0; i < n; i++) {
+//		cin >> s[i].id >> s[i].score;
+//	}
+//
+//	qsort(s, n, sizeof(Stu), cmp_int);//qsort(指向数组首元素的指针,元素个数，每个元素的字节数（通常是 sizeof(元素类型)），比较函数)
+//									  //qsort 要求 cmp(a, b) 返回：
+//									  //-负数：a 排在 b 前面
+//									  //	- 0：两者相等
+//									  //	- 正数：a 排在 b 后面
+//	int k = m * 3 / 2;
+//	int line = s[k - 1].score;
+//	
+//	int nx = 0;
+//	while (s[nx].score >= line && nx < n) nx++;
+//	cout << line << ' ' << nx << '\n';
+//	for (int i = 0; i < nx; i++) {
+//		cout << s[i].id << ' ' << s[i].score << '\n';
+//	}
+//}
+
